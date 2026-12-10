@@ -1,0 +1,15 @@
+# Which requirements does no resource address? Framework, id and label of every requirement
+# without an aidoc-lex:addressesRequirement link, in the order of the requirements graph.
+
+PREFIX aidoc-lex: <https://w3id.org/aidoc-ap/lex#>
+PREFIX lexreq: <https://w3id.org/aidoc-ap/lex/requirements#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?framework ?id ?label WHERE {
+  ?requirement a lexreq:Requirement ;
+               lexreq:framework ?framework ;
+               lexreq:sortKey ?sortKey ;
+               rdfs:label ?label .
+  FILTER NOT EXISTS { ?evidence aidoc-lex:addressesRequirement ?requirement }
+  BIND(STRAFTER(STR(?requirement), "#") AS ?id)
+}
+ORDER BY ?sortKey

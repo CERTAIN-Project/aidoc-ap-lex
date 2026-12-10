@@ -1,0 +1,15 @@
+# Which resources are evidence for each requirement? One row per requirement and evidence item,
+# with the framework and label of the requirement; a requirement that no resource addresses
+# appears once, with ?evidence unbound. Evidence is linked with aidoc-lex:addressesRequirement.
+
+PREFIX aidoc-lex: <https://w3id.org/aidoc-ap/lex#>
+PREFIX lexreq: <https://w3id.org/aidoc-ap/lex/requirements#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?framework ?requirement ?label ?evidence WHERE {
+  ?requirement a lexreq:Requirement ;
+               lexreq:framework ?framework ;
+               lexreq:sortKey ?sortKey ;
+               rdfs:label ?label .
+  OPTIONAL { ?evidence aidoc-lex:addressesRequirement ?requirement }
+}
+ORDER BY ?sortKey ?evidence
