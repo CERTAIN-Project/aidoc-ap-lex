@@ -2,7 +2,7 @@
 PY ?= $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 MODULE := ontology/aidoc-lex.ttl
 
-.PHONY: setup check check-strict cq kpi validation test lint-text merged alignments docs-pages site serve set-version release all release-check fetch-core
+.PHONY: setup check check-strict cq kpi validation numbers test lint-text merged alignments docs-pages site serve set-version release all release-check fetch-core
 
 setup:
 	python3 -m venv .venv
@@ -28,6 +28,10 @@ kpi: | reports
 
 validation: | reports
 	$(PY) scripts/validation.py
+
+# LaTeX macros with the figures of the validation report, for the paper on the module
+numbers: validation
+	$(PY) scripts/latex_numbers.py
 
 test:
 	$(PY) -m pytest -q tests
