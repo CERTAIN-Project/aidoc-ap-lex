@@ -4,8 +4,11 @@ type: dataset
 title: "AIDOC-AP LEX Extension: Legal and Ethical Requirements"
 version: "1.1"
 date-released: 2026-12-16
-doi: "10.5281/zenodo.23911026"
+doi: "10.5281/zenodo.25295205"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25295205"
+    description: "Version 1.1"
   - type: doi
     value: "10.5281/zenodo.23911026"
     description: "Version 1.0"
