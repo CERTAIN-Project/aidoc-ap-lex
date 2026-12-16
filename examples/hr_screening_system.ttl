@@ -80,7 +80,8 @@ ex:TalentScreenSimplifiedDoc a aidoc-lex:SimplifiedTechnicalDocumentation ;
     rdfs:label "TalentScreen technical documentation in the simplified SME form" ;
     aidoc-lex:addressesRequirement lexreq:aiact-art11-1 .
 
-ex:TalentScreenDoC a aidoc:DeclarationOfConformity ; rdfs:label "EU declaration of conformity for TalentScreen 2.1" .
+ex:TalentScreenDoC a aidoc:DeclarationOfConformity ; rdfs:label "EU declaration of conformity for TalentScreen 2.1" ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art16-g .
 
 ex:TalentScreenCE a dpv-aiact:CEMarking ;
     rdfs:label "CE marking on the TalentScreen user interface and instructions for use" ;
@@ -97,13 +98,13 @@ ex:TalentScreenRMS a dpv-aiact:RiskManagementSystem ;
     aidoc-lex:includesDocument ex:RiskPolicy , ex:RiskProcedure , ex:TalentScreenRiskRegister ;
     aidoc-lex:accountableAgent ex:HirewiseCTO ;
     aidoc-lex:integratedWith ex:HirewiseQMS ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art9-1 , lexreq:aiact-art9-2 .
+    aidoc-lex:addressesRequirement lexreq:aiact-art9-1 , lexreq:aiact-art9-2 , lexreq:aiact-art9-5 , lexreq:aiact-art17-1-g .
 
 ex:RiskPolicy a dpv:Policy ; rdfs:label "Risk management policy" .
 ex:RiskProcedure a aidoc-lex:Procedure ; rdfs:label "Risk identification and evaluation procedure" ;
     aidoc-lex:procedureType aidoc-lex:QualityControl .
 ex:TalentScreenRiskRegister a aidoc-lex:RiskRegister ; rdfs:label "TalentScreen risk register" ;
-    aidoc-lex:addressesRequirement lexreq:oecd-p5 .
+    aidoc-lex:addressesRequirement lexreq:oecd-p5 , lexreq:altai-r2-04 , lexreq:gender-05 .
 
 ex:RiskAssessment_2026 a aidoc-lex:RiskAssessment ;
     rdfs:label "Risk assessment of TalentScreen 2.1" ;
@@ -112,7 +113,7 @@ ex:RiskAssessment_2026 a aidoc-lex:RiskAssessment ;
     prov:endedAtTime "2026-03-20T17:00:00"^^xsd:dateTime ;
     aidoc-lex:identifiesRisk ex:Risk_GenderBias , ex:Risk_AutomationBias , ex:Risk_DataPoisoning ;
     aidoc-lex:documentedIn ex:TalentScreenRiskRegister ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art9-2-a , lexreq:aiact-art9-2-b .
+    aidoc-lex:addressesRequirement lexreq:aiact-art9-2-a , lexreq:aiact-art9-2-b , lexreq:altai-r2-05 .
 
 ex:Risk_GenderBias a airo:Risk ;
     rdfs:label "Lower ranking of applications from women for warehouse positions" ;
@@ -132,21 +133,24 @@ ex:Measure_Reweighting a aidoc-lex:BiasMitigationMeasure ;
     rdfs:label "Reweighting of the training data by gender and position type" ;
     aidoc-lex:controlFunction aidoc-lex:Mitigation ;
     aidoc-lex:addressesRisk ex:Risk_GenderBias ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art9-2-d , lexreq:aiact-art10-2-g .
+    aidoc-lex:addressesRequirement lexreq:aiact-art9-2-d , lexreq:aiact-art10-2-g , lexreq:aiact-art9-5-b ,
+        lexreq:altai-r5-01 , lexreq:gender-06 .
 ex:Measure_BiasMonitor a aidoc-lex:BiasMitigationMeasure ;
     rdfs:label "Monthly check of selection rates per group" ;
     aidoc-lex:controlFunction aidoc-lex:Detection ;
     aidoc-lex:addressesRisk ex:Risk_GenderBias ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art10-2-g .
+    aidoc-lex:addressesRequirement lexreq:aiact-art10-2-g , lexreq:aiact-art9-2-d , lexreq:aiact-art9-5-b ,
+        lexreq:altai-r5-01 , lexreq:gender-07 .
 ex:Measure_InputValidation a vair:SecurityMeasure ;
     rdfs:label "Validation and provenance check of applications before they enter the retraining data" ;
     aidoc-lex:controlFunction aidoc-lex:Prevention ;
     aidoc-lex:addressesRisk ex:Risk_DataPoisoning , dpv-ai:DataPoisoning ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art15-5 .
+    aidoc-lex:addressesRequirement lexreq:aiact-art15-5 , lexreq:aiact-art9-2-d , lexreq:aiact-art9-5-a ,
+        lexreq:aiact-art15-1 , lexreq:altai-r2-02 .
 ex:Measure_Fallback a aidoc-lex:ResilienceMeasure ;
     rdfs:label "Fallback to unranked chronological list when the ranking service fails" ;
     aidoc-lex:controlFunction aidoc-lex:Mitigation ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art15-4 .
+    aidoc-lex:addressesRequirement lexreq:aiact-art15-4 , lexreq:altai-r2-06 , lexreq:altai-r2-12 .
 ex:Measure_Pseudonymisation a aidoc-lex:PrivacyPreservingMeasure ;
     rdfs:label "Pseudonymisation of names and photos before ranking" ;
     aidoc-lex:controlFunction aidoc-lex:Prevention ;
@@ -155,16 +159,18 @@ ex:Measure_Pseudonymisation a aidoc-lex:PrivacyPreservingMeasure ;
 ex:Measure_AccessControl a vair:SecurityMeasure ;
     rdfs:label "Access to the gender data only for two named analysts bound by confidentiality agreements, with access logging" ;
     aidoc-lex:controlFunction aidoc-lex:Prevention ;
-    aidoc-lex:accountableAgent ex:HirewiseDPO .
+    aidoc-lex:accountableAgent ex:HirewiseDPO ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art10-5-b , lexreq:aiact-art10-5-c .
 ex:Measure_NoTransfer a aidoc-lex:PrivacyPreservingMeasure ;
     rdfs:label "Gender data stay in the bias analysis environment and are not transferred to the deployer or third parties" ;
-    aidoc-lex:controlFunction aidoc-lex:Prevention .
+    aidoc-lex:controlFunction aidoc-lex:Prevention ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art10-5-b , lexreq:aiact-art10-5-d .
 
 ex:ComplianceTest_2026 a aidoc-lex:ComplianceTest ;
     rdfs:label "Pre-release test of TalentScreen 2.1 against the declared metrics" ;
     aidoc-lex:assesses ex:TalentScreen ;
     prov:endedAtTime "2026-04-10T16:00:00"^^xsd:dateTime ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art9-6 , lexreq:aiact-art9-8 .
+    aidoc-lex:addressesRequirement lexreq:aiact-art9-6 , lexreq:aiact-art9-8 , lexreq:altai-r2-11 .
 
 #################################################################
 #    Data governance (Article 10)
@@ -176,7 +182,8 @@ ex:TalentScreenDataGovernance a aidoc-lex:DataGovernanceFramework ;
     aidoc-lex:addressesRequirement lexreq:aiact-art10-2 .
 
 ex:DataProcedure a aidoc-lex:Procedure ; rdfs:label "Data collection, labelling and retention procedure" ;
-    aidoc-lex:procedureType aidoc-lex:DataManagement .
+    aidoc-lex:procedureType aidoc-lex:DataManagement ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art17-1-f .
 ex:DesignChoice_Features a aidoc-lex:DesignChoice ;
     rdfs:label "Exclusion of name, photo, age and address from the model features" ;
     aidoc-lex:justification "These fields are proxies for protected characteristics and do not predict job performance." ;
@@ -187,7 +194,8 @@ ex:ApplicationsDataset a aidoc:Dataset ;
     aidoc-lex:originalPurposeOfCollection "Processing of job applications by Metro Logistics" ;
     aidoc-lex:dataAssumption "A past hire is a positive label for the qualification of an applicant." ;
     aidoc-lex:containsSpecialCategoryData true ;
-    aidoc-lex:retentionPeriod "P2Y"^^xsd:duration .
+    aidoc-lex:retentionPeriod "P2Y"^^xsd:duration ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art10-2-b , lexreq:aiact-art10-2-d , lexreq:aiact-art10-4 .
 
 ex:SuitabilityAssessment a aidoc-lex:DatasetSuitabilityAssessment ;
     rdfs:label "Assessment of the suitability of the applications data set" ;
@@ -203,7 +211,8 @@ ex:ProcessingRecord_Bias a aidoc-lex:ProcessingRecord ;
     rdfs:label "Record of the processing of gender data for bias detection" ;
     aidoc-lex:justification "Gender is needed to measure selection rates per group; synthetic data did not reproduce the historical imbalance." ;
     aidoc-lex:retentionPeriod "P1Y"^^xsd:duration ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art10-5-f .
+    aidoc-lex:addressesRequirement lexreq:aiact-art10-5-f , lexreq:aiact-art10-5 , lexreq:aiact-art10-5-a ,
+        lexreq:aiact-art10-5-e .
 
 ex:BiasAssessment_2026 a aidoc-lex:BiasAssessment ;
     rdfs:label "Bias assessment of TalentScreen 2.1" ;
@@ -214,7 +223,7 @@ ex:BiasAssessment_2026 a aidoc-lex:BiasAssessment ;
 ex:GenderAudit_2026 a aidoc-lex:GenderAudit ;
     rdfs:label "Gender audit of the TalentScreen data, model and review workflow" ;
     aidoc-lex:assesses ex:TalentScreen , ex:ApplicationsDataset ;
-    aidoc-lex:addressesRequirement lexreq:gender-01 .
+    aidoc-lex:addressesRequirement lexreq:gender-01 , lexreq:aiact-art10-2-f .
 
 #################################################################
 #    Performance and group-specific metrics (Articles 13, 15)
@@ -227,10 +236,12 @@ ex:Measurement_Accuracy a dqv:QualityMeasurement ;
     dqv:isMeasurementOf ex:Metric_Accuracy ; dqv:computedOn ex:TalentScreen ; dqv:value "0.87"^^xsd:decimal .
 ex:Measurement_SelectionWomen a dqv:QualityMeasurement ;
     dqv:isMeasurementOf ex:Metric_SelectionRate ; dqv:computedOn ex:TalentScreen ; dqv:value "0.19"^^xsd:decimal ;
-    aidoc-lex:measuredForGroup ex:WomenApplicants .
+    aidoc-lex:measuredForGroup ex:WomenApplicants ;
+    aidoc-lex:addressesRequirement lexreq:altai-r5-02 , lexreq:altai-r5-05 , lexreq:gender-01 .
 ex:Measurement_SelectionMen a dqv:QualityMeasurement ;
     dqv:isMeasurementOf ex:Metric_SelectionRate ; dqv:computedOn ex:TalentScreen ; dqv:value "0.21"^^xsd:decimal ;
-    aidoc-lex:measuredForGroup ex:MenApplicants .
+    aidoc-lex:measuredForGroup ex:MenApplicants ;
+    aidoc-lex:addressesRequirement lexreq:altai-r5-02 , lexreq:altai-r5-05 , lexreq:gender-01 .
 
 #################################################################
 #    Record-keeping (Article 12)
@@ -238,16 +249,20 @@ ex:Measurement_SelectionMen a dqv:QualityMeasurement ;
 
 ex:TalentScreenLogging a aidoc:DataMonitoringAndLogging ;
     rdfs:label "Automatic event logging of TalentScreen" ;
-    aidoc:producesLog ex:TalentScreenLog .
+    aidoc:producesLog ex:TalentScreenLog ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art12-1 .
 ex:TalentScreenLog a aidoc:Log ; rdfs:label "TalentScreen event log" ;
-    aidoc-lex:retentionPeriod "P6M"^^xsd:duration .
+    aidoc-lex:retentionPeriod "P6M"^^xsd:duration ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art12-1 , lexreq:aiact-art12-2 , lexreq:aiact-art16-e ,
+        lexreq:altai-r4-01 , lexreq:altai-r7-01 .
 
 ex:Log_0001 a aidoc-lex:LogEntry ;
     aidoc-lex:partOfLog ex:TalentScreenLog ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
     aidoc-lex:loggedEventType aidoc-lex:RiskSituation ;
     prov:generatedAtTime "2026-06-03T10:14:00"^^xsd:dateTime ;
-    rdfs:comment "Selection rate for women below the monitoring threshold for warehouse positions." .
+    rdfs:comment "Selection rate for women below the monitoring threshold for warehouse positions." ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art12-2-a , lexreq:gender-07 .
 ex:Log_0002 a aidoc-lex:LogEntry ;
     aidoc-lex:partOfLog ex:TalentScreenLog ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
@@ -262,23 +277,28 @@ ex:Log_0002 a aidoc-lex:LogEntry ;
 ex:TalentScreenIFU a dpv-aiact:InstructionForUse ;
     rdfs:label "TalentScreen instructions for use, version 2.1" ;
     aidoc-lex:declaresMetric ex:Metric_Accuracy , ex:Metric_SelectionRate ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art13-2 , lexreq:aiact-art13-3-b-ii .
+    aidoc-lex:addressesRequirement lexreq:aiact-art13-2 , lexreq:aiact-art13-3-b-ii , lexreq:aiact-art13-3-a ,
+        lexreq:aiact-art13-3-b , lexreq:aiact-art13-3-b-i , lexreq:aiact-art13-3-b-iv , lexreq:aiact-art13-3-b-v ,
+        lexreq:aiact-art13-3-b-vi , lexreq:aiact-art13-3-b-vii , lexreq:aiact-art13-3-c , lexreq:aiact-art13-3-d ,
+        lexreq:aiact-art13-3-e , lexreq:aiact-art13-3-f , lexreq:aiact-art15-3 .
 
 ex:CandidateNotice a aidoc-lex:AIInteractionDisclosure ;
     rdfs:label "Notice to applicants that an AI system ranks their application" ;
-    aidoc-lex:addressesRequirement lexreq:altai-r1-01 .
+    aidoc-lex:addressesRequirement lexreq:altai-r1-01 , lexreq:altai-r1-02 , lexreq:oecd-p3 .
 ex:ScoreExplanation a aidoc-lex:OutputInterpretationGuidance ;
     rdfs:label "Explanation of the ranking with the five features that contributed most" ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art13-3-b-vii , lexreq:aiact-art14-4-c .
+    aidoc-lex:addressesRequirement lexreq:aiact-art13-3-b-vii , lexreq:aiact-art14-4-c , lexreq:aiact-art13-1 ,
+        lexreq:altai-r4-02 , lexreq:oecd-p3 .
 
 ex:TalentScreenPredeterminedChange a aidoc-lex:PredeterminedChange ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
-    rdfs:label "Quarterly retraining on new applications with unchanged features and thresholds" .
+    rdfs:label "Quarterly retraining on new applications with unchanged features and thresholds" ;
+    aidoc-lex:addressesRequirement lexreq:altai-r2-07 , lexreq:altai-r2-13 .
 
 ex:Maintenance_Updates a aidoc-lex:MaintenanceMeasure ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
     rdfs:label "Monthly security updates and quarterly retraining" ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art13-3-e .
+    aidoc-lex:addressesRequirement lexreq:aiact-art13-3-e , lexreq:altai-r2-03 .
 
 #################################################################
 #    Human oversight (Article 14)
@@ -287,22 +307,29 @@ ex:Maintenance_Updates a aidoc-lex:MaintenanceMeasure ;
 ex:Oversight_ReviewQueue a aidoc-lex:ProviderOversightMeasure ;
     rdfs:label "Review queue that shows every rejected application to a recruiter" ;
     aidoc-lex:assignedOverseer ex:Overseer_Anna , ex:Overseer_Ben ;
-    aidoc-lex:addressesRisk ex:Risk_AutomationBias .
+    aidoc-lex:addressesRisk ex:Risk_AutomationBias ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art14-2 , lexreq:aiact-art14-3 , lexreq:aiact-art14-3-a ,
+        lexreq:aiact-art14-4 .
 ex:Oversight_SecondReview a aidoc-lex:DeployerOversightMeasure ;
     rdfs:label "Second review of every rejection by a different recruiter" ;
-    aidoc-lex:assignedOverseer ex:Overseer_Ben .
+    aidoc-lex:assignedOverseer ex:Overseer_Ben ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art14-3 , lexreq:aiact-art14-3-b , lexreq:aiact-art14-4 .
 ex:Oversight_Stop a aidoc-lex:StopMechanism ;
     rdfs:label "Switch that pauses the ranking and shows applications unranked" ;
-    aidoc-lex:assignedOverseer ex:Overseer_Anna .
+    aidoc-lex:assignedOverseer ex:Overseer_Anna ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art14-4 , lexreq:aiact-art14-4-e , lexreq:altai-r1-07 ,
+        lexreq:altai-r2-12 , lexreq:oecd-p4 .
 ex:Oversight_Override a aidoc-lex:OverrideMechanism ;
     rdfs:label "Manual move of an application to any rank, with a mandatory reason" ;
-    aidoc-lex:assignedOverseer ex:Overseer_Anna , ex:Overseer_Ben .
+    aidoc-lex:assignedOverseer ex:Overseer_Anna , ex:Overseer_Ben ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art14-4 , lexreq:aiact-art14-4-d , lexreq:oecd-p4 .
 
 ex:OverseerTraining_2026 a aidoc-lex:CompetenceTraining ;
     rdfs:label "Training of recruiters on the limits of TalentScreen and on automation bias" ;
     prov:wasAssociatedWith ex:Overseer_Anna , ex:Overseer_Ben ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art14-4-b , lexreq:aiact-art9-5-c .
+    aidoc-lex:addressesRequirement lexreq:aiact-art14-4-b , lexreq:aiact-art9-5-c , lexreq:aiact-art14-4-a ,
+        lexreq:altai-r1-06 , lexreq:altai-r6-03 .
 
 #################################################################
 #    Provider obligations and quality management (Articles 16, 17)
@@ -312,11 +339,11 @@ ex:HirewiseQMS a dpv-aiact:QualityManagementSystem ;
     rdfs:label "Hirewise quality management system" ;
     aidoc-lex:includesDocument ex:ComplianceStrategy , ex:QCProcedure , ex:DesignControlProcedure , ex:IncidentProcedure ,
         ex:AuthorityProcedure , ex:RetentionProcedure , ex:ResourceProcedure , ex:ReproducibilityProcedure ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art17-1 .
+    aidoc-lex:addressesRequirement lexreq:aiact-art17-1 , lexreq:aiact-art16-c .
 ex:ComplianceStrategy a dpv:Policy ; rdfs:label "Regulatory compliance strategy" ;
     aidoc-lex:addressesRequirement lexreq:aiact-art17-1-a .
 ex:QCProcedure a aidoc-lex:Procedure ; rdfs:label "Test and validation procedure" ; aidoc-lex:procedureType aidoc-lex:QualityControl ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art17-1-d .
+    aidoc-lex:addressesRequirement lexreq:aiact-art17-1-d , lexreq:aiact-art17-1-c .
 ex:DesignControlProcedure a aidoc-lex:Procedure ; rdfs:label "Design control and verification procedure" ;
     aidoc-lex:procedureType aidoc-lex:DesignControl ; aidoc-lex:addressesRequirement lexreq:aiact-art17-1-b .
 ex:IncidentProcedure a aidoc-lex:Procedure ; rdfs:label "Serious incident reporting procedure" ;
@@ -324,22 +351,26 @@ ex:IncidentProcedure a aidoc-lex:Procedure ; rdfs:label "Serious incident report
 ex:AuthorityProcedure a aidoc-lex:Procedure ; rdfs:label "Procedure for communication with authorities and notified bodies" ;
     aidoc-lex:procedureType aidoc-lex:AuthorityCommunicationHandling ; aidoc-lex:addressesRequirement lexreq:aiact-art17-1-j .
 ex:RetentionProcedure a aidoc-lex:Procedure ; rdfs:label "Document and log retention procedure" ;
-    aidoc-lex:procedureType aidoc-lex:DocumentRetention ; aidoc-lex:addressesRequirement lexreq:aiact-art17-1-k .
+    aidoc-lex:procedureType aidoc-lex:DocumentRetention ; aidoc-lex:addressesRequirement lexreq:aiact-art17-1-k ,
+        lexreq:aiact-art16-d .
 
 ex:ResourceProcedure a aidoc-lex:Procedure ; rdfs:label "Resource management and security-of-supply procedure for compute and data providers" ;
-    aidoc-lex:procedureType aidoc-lex:ResourceManagement .
+    aidoc-lex:procedureType aidoc-lex:ResourceManagement ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art17-1-l .
 
 ex:ReproducibilityProcedure a aidoc-lex:Procedure ; rdfs:label "Reproducible training runs with fixed seeds, versioned data snapshots and pinned dependencies" ;
-    aidoc-lex:procedureType aidoc-lex:Reproducibility .
+    aidoc-lex:procedureType aidoc-lex:Reproducibility ;
+    aidoc-lex:addressesRequirement lexreq:altai-r2-10 .
 
 ex:HirewiseRecordKeeping a aidoc-lex:RecordKeepingSystem ;
     rdfs:label "Hirewise document management system" ;
-    aidoc-lex:includesDocument ex:RetentionProcedure .
+    aidoc-lex:includesDocument ex:RetentionProcedure ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art16-d , lexreq:aiact-art17-1-k .
 
 ex:HirewiseAccountability a aidoc-lex:AccountabilityFramework ;
     rdfs:label "Hirewise accountability framework" ;
     aidoc-lex:accountableAgent ex:HirewiseCTO ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art17-1-m .
+    aidoc-lex:addressesRequirement lexreq:aiact-art17-1-m , lexreq:oecd-p5 .
 
 ex:ConformityAssessment_2026 a aidoc-lex:ConformityAssessment ;
     rdfs:label "Internal control conformity assessment of TalentScreen 2.1" ;
@@ -357,11 +388,11 @@ ex:Registration_2026 a aidoc-lex:EURegistration ;
 ex:AccessibilityAssessment_2026 a aidoc-lex:AccessibilityAssessment ;
     rdfs:label "Accessibility assessment of the recruiter and applicant interfaces against EN 301 549" ;
     aidoc-lex:assesses ex:TalentScreen ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art16-l .
+    aidoc-lex:addressesRequirement lexreq:aiact-art16-l , lexreq:altai-r5-06 , lexreq:altai-r5-07 .
 ex:Accessibility_ScreenReader a aidoc-lex:AccessibilityMeasure ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
     rdfs:label "Screen reader support in the applicant portal" ;
-    aidoc-lex:addressesRequirement lexreq:altai-r5-07 .
+    aidoc-lex:addressesRequirement lexreq:altai-r5-07 , lexreq:aiact-art16-l .
 
 #################################################################
 #    Post-market monitoring and serious incidents (Articles 72, 73)
@@ -370,7 +401,7 @@ ex:Accessibility_ScreenReader a aidoc-lex:AccessibilityMeasure ;
 ex:TalentScreenPMM a dpv-aiact:PostMarketMonitoringSystem ;
     rdfs:label "TalentScreen post-market monitoring system" ;
     aidoc-lex:includesDocument ex:PMMPlan ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art72-1 .
+    aidoc-lex:addressesRequirement lexreq:aiact-art72-1 , lexreq:aiact-art17-1-h .
 ex:PMMPlan a aidoc-lex:Procedure ; rdfs:label "Post-market monitoring plan" ;
     aidoc-lex:procedureType aidoc-lex:QualityAssurance .
 
@@ -386,13 +417,14 @@ ex:IncidentReport_Initial a aidoc-lex:IncidentReport ;
     aidoc-lex:isInitialReport true ;
     aidoc-lex:submittedTo ex:AustrianMSA ;
     prov:generatedAtTime "2026-07-10T15:00:00"^^xsd:dateTime ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art73-1 , lexreq:aiact-art73-5 .
+    aidoc-lex:addressesRequirement lexreq:aiact-art73-1 , lexreq:aiact-art73-5 , lexreq:aiact-art73-2 .
 ex:IncidentReport_Complete a aidoc-lex:IncidentReport ;
     rdfs:label "Complete report of the July 2026 incident" ;
     aidoc-lex:reportsIncident ex:Incident_2026_07 ;
     aidoc-lex:isInitialReport false ;
     aidoc-lex:submittedTo ex:AustrianMSA ;
-    prov:generatedAtTime "2026-07-31T12:00:00"^^xsd:dateTime .
+    prov:generatedAtTime "2026-07-31T12:00:00"^^xsd:dateTime ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art73-1 .
 
 ex:Investigation_2026_07 a aidoc-lex:IncidentInvestigation ;
     rdfs:label "Investigation of the July 2026 incident" ;
@@ -403,16 +435,18 @@ ex:CorrectiveAction_2026_07 a aidoc-lex:CorrectiveAction ;
     rdfs:label "Rollback to the May model and retraining without graduation year" ;
     prov:wasInformedBy ex:Investigation_2026_07 ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
-    aidoc-lex:addressesRequirement lexreq:aiact-art16-j .
+    aidoc-lex:addressesRequirement lexreq:aiact-art16-j , lexreq:aiact-art73-6 , lexreq:oecd-p4 .
 ex:Notice_MSA a aidoc-lex:AuthorityCommunication ;
     rdfs:label "Information of the market surveillance authority about the corrective action" ;
     prov:wasInformedBy ex:CorrectiveAction_2026_07 ;
-    aidoc-lex:submittedTo ex:AustrianMSA .
+    aidoc-lex:submittedTo ex:AustrianMSA ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art16-j , lexreq:aiact-art73-6 .
 
 ex:Modification_2026_09 a aidoc-lex:SubstantialModification ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
     rdfs:label "Extension of TalentScreen to applications for management positions" ;
-    aidoc:reasonForChange "New intended purpose requested by the deployer" .
+    aidoc:reasonForChange "New intended purpose requested by the deployer" ;
+    aidoc-lex:addressesRequirement lexreq:altai-r2-07 .
 
 #################################################################
 #    Ethical requirements (ALTAI, OECD, D3.2)
@@ -428,7 +462,7 @@ ex:DPIA_2026 a aidoc-lex:DataProtectionImpactAssessment ;
     rdfs:label "Data protection impact assessment of TalentScreen" ;
     aidoc-lex:assesses ex:TalentScreen , ex:ApplicationsDataset ;
     prov:wasAssociatedWith ex:HirewiseDPO ;
-    aidoc-lex:addressesRequirement lexreq:altai-r3-02 .
+    aidoc-lex:addressesRequirement lexreq:altai-r3-02 , lexreq:altai-r3-01 .
 ex:GIA_2026 a aidoc-lex:GenderImpactAssessment ;
     rdfs:label "Gender impact assessment of TalentScreen (SGIA)" ;
     aidoc-lex:assesses ex:TalentScreen ;
@@ -438,7 +472,7 @@ ex:WorkImpact_2026 a aidoc-lex:ImpactAssessment ;
     rdfs:label "Assessment of the impact of TalentScreen on the work of recruiters" ;
     aidoc-lex:impactArea aidoc-lex:WorkAndSkills , aidoc-lex:HumanAutonomy ;
     aidoc-lex:assesses ex:TalentScreen ;
-    aidoc-lex:addressesRequirement lexreq:altai-r6-04 .
+    aidoc-lex:addressesRequirement lexreq:altai-r6-04 , lexreq:altai-r1-03 , lexreq:altai-r6-02 .
 ex:EnvironmentImpact_2026 a aidoc-lex:ImpactAssessment ;
     rdfs:label "Energy use and emissions of training and serving TalentScreen" ;
     aidoc-lex:impactArea aidoc-lex:Environment ;
@@ -447,30 +481,30 @@ ex:EnvironmentImpact_2026 a aidoc-lex:ImpactAssessment ;
 ex:AcceptanceStudy_2026 a aidoc-lex:TechnologyAcceptanceStudy ;
     rdfs:label "QETAM questionnaire among 40 recruiters" ;
     aidoc-lex:assesses ex:TalentScreen ;
-    aidoc-lex:addressesRequirement lexreq:gender-02 .
+    aidoc-lex:addressesRequirement lexreq:gender-02 , lexreq:gender-04 .
 ex:TradeOff_2026 a aidoc-lex:TradeOffAssessment ;
     rdfs:label "Trade-off between top-20 recall and equal selection rates" ;
     aidoc-lex:justification "Reweighting lowers recall from 0.89 to 0.87 and raises the selection rate ratio from 0.71 to 0.90; the ethics board accepted the lower recall." ;
     prov:wasAssociatedWith ex:EthicsBoard ;
-    aidoc-lex:addressesRequirement lexreq:altai-r7-06 .
+    aidoc-lex:addressesRequirement lexreq:altai-r7-06 , lexreq:aiact-art9-4 , lexreq:altai-r7-05 .
 ex:Audit_2026 a aidoc-lex:Audit ;
     rdfs:label "External audit of TalentScreen by an independent auditor" ;
     aidoc-lex:assesses ex:TalentScreen ;
-    aidoc-lex:addressesRequirement lexreq:altai-r7-02 .
+    aidoc-lex:addressesRequirement lexreq:altai-r7-02 , lexreq:altai-r7-03 .
 ex:WorkerConsultation_2026 a aidoc-lex:StakeholderConsultation ;
     rdfs:label "Consultation of the works council of Metro Logistics" ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
-    aidoc-lex:addressesRequirement lexreq:altai-r6-02 .
+    aidoc-lex:addressesRequirement lexreq:altai-r6-02 , lexreq:altai-r5-09 .
 
 ex:Redress_Applicants a aidoc-lex:RedressMechanism ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
     rdfs:label "Request for human reassessment of a rejected application" ;
-    aidoc-lex:addressesRequirement lexreq:altai-r7-08 , lexreq:oecd-p3 .
+    aidoc-lex:addressesRequirement lexreq:altai-r7-08 , lexreq:oecd-p3 , lexreq:altai-r5-04 .
 ex:Channel_Ethics a aidoc-lex:ReportingChannel ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
     rdfs:label "Confidential reporting channel to the ethics review board" ;
     aidoc-lex:accountableAgent ex:EthicsBoard ;
-    aidoc-lex:addressesRequirement lexreq:altai-r7-07 .
+    aidoc-lex:addressesRequirement lexreq:altai-r7-07 , lexreq:altai-r5-04 .
 ex:DataSubjectRights a aidoc-lex:DataSubjectRightsMechanism ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
     rdfs:label "Applicant portal for access, rectification and erasure requests" ;
@@ -479,7 +513,8 @@ ex:DataSubjectRights a aidoc-lex:DataSubjectRightsMechanism ;
 ex:Cooperation_CertBody a aidoc-lex:AuthorityCommunication ;
     rdfs:label "Information of the notified body about the investigation results" ;
     prov:wasInformedBy ex:Investigation_2026_07 ;
-    aidoc-lex:submittedTo ex:CertBody .
+    aidoc-lex:submittedTo ex:CertBody ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art73-6 .
 
 #################################################################
 #    Core documentation: data, model, software, interfaces
@@ -495,7 +530,8 @@ ex:TalentScreen aidoc:hasInterface ex:RecruiterUI , ex:ApplicantPortal ;
     aidoc:hasLifecycleStage ex:Stage_Development , ex:Stage_Operation .
 
 ex:RecruiterUI a aidoc:Interface ;
-    rdfs:label "Recruiter web interface with the ranked list, score explanations, override and pause switch" .
+    rdfs:label "Recruiter web interface with the ranked list, score explanations, override and pause switch" ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art14-1 .
 ex:ApplicantPortal a aidoc:Interface ;
     rdfs:label "Applicant portal for applications, notices and data subject requests" .
 
@@ -508,7 +544,8 @@ ex:Capability_Ranking a aidoc:AISystemCapability ;
     rdfs:comment "Not designed for promotion decisions or management positions; recall is lower for applications without a work history." .
 
 ex:FeatureAttribution a aidoc:ExplainableAIFeature ;
-    rdfs:label "Per-application feature attribution shown next to each score" .
+    rdfs:label "Per-application feature attribution shown next to each score" ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art13-1 , lexreq:aiact-art14-4-c , lexreq:altai-r4-02 , lexreq:oecd-p3 .
 
 ex:Acquisition a aidoc:DataAcquisitionActivity ;
     rdfs:label "Export of historical applications and hiring outcomes from the applicant tracking system" ;
@@ -522,14 +559,16 @@ ex:Cleaning a aidoc:DataCleaningProcedure ;
     aidoc:hasSourceDataset ex:ApplicationsDataset ;
     aidoc:missingDataStrategy "Applications without a CV are removed; missing education fields are coded as unknown" ;
     aidoc:outlierHandlingMethod "Applications with more than 60 years of stated experience are removed" ;
-    aidoc:qualityMetricsUsed "Completeness per field, duplicate rate" .
+    aidoc:qualityMetricsUsed "Completeness per field, duplicate rate" ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art10-2-c , lexreq:altai-r2-08 .
 
 ex:Labelling a aidoc:LabelingProcedure ;
     rdfs:label "Labelling of applications as hired or not hired" ;
     aidoc:hasSourceDataset ex:ApplicationsDataset ;
     aidoc:labelingGuideline "An application is positive if the applicant was hired and stayed at least six months" ;
     aidoc:annotatorType "HR staff of Metro Logistics" ;
-    aidoc:annotationTool "Applicant tracking system export" .
+    aidoc:annotationTool "Applicant tracking system export" ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art10-2-c .
 
 ex:Splitting a aidoc:DataProcessing ;
     rdfs:label "Split by application date into training, validation and test data" ;
@@ -537,11 +576,14 @@ ex:Splitting a aidoc:DataProcessing ;
     aidoc:producesDataset ex:TrainingSplit , ex:ValidationSplit , ex:TestSplit .
 
 ex:TrainingSplit a aidoc:Dataset ; rdfs:label "Training data, applications 2019 to 2023" ;
-    aidoc:dataCharacteristic "31,500 applications; 47% from women" .
+    aidoc:dataCharacteristic "31,500 applications; 47% from women" ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art10-1 , lexreq:aiact-art10-3 .
 ex:ValidationSplit a aidoc:Dataset ; rdfs:label "Validation data, applications of 2024" ;
-    aidoc:dataCharacteristic "4,900 applications; 49% from women" .
+    aidoc:dataCharacteristic "4,900 applications; 49% from women" ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art10-1 , lexreq:aiact-art10-3 .
 ex:TestSplit a aidoc:Dataset ; rdfs:label "Test data, applications of 2025" ;
-    aidoc:dataCharacteristic "4,800 applications; 50% from women" .
+    aidoc:dataCharacteristic "4,800 applications; 50% from women" ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art10-1 , lexreq:aiact-art10-3 .
 ex:TrainingDataSheet a aidoc:TrainingDataSheet ; rdfs:label "Datasheet of the TalentScreen training data" .
 
 ex:Training a aidoc:DataTraining ; rdfs:label "Training of the ranking model" ; aidoc:usesTrainingData ex:TrainingSplit .
@@ -556,11 +598,13 @@ ex:Evaluation_2026 a aidoc:ModelEvaluation ;
     rdfs:label "Evaluation of the ranking model 2.1 on the test data" ;
     aidoc:hasPerformanceMetric ex:Metric_Accuracy , ex:Metric_SelectionRate ;
     aidoc:evaluationMethod "Hold-out test on applications of 2025, per group of applicants and per position type, against the thresholds declared in the instructions for use" ;
-    aidoc:affects ex:RankingModel .
+    aidoc:affects ex:RankingModel ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art9-8 , lexreq:aiact-art15-1 , lexreq:altai-r2-11 .
 
 ex:IntegrationTests a aidoc:BuildAndIntegrationTesting ;
     rdfs:label "Automated integration tests of ranking service, recruiter interface and fallback" ;
-    aidoc:hasFrequency freq:weekly .
+    aidoc:hasFrequency freq:weekly ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art17-1-d , lexreq:altai-r2-03 .
 
 ex:Development a aidoc:SoftwareDevelopment ;
     rdfs:label "Development of TalentScreen 2.1" ;
@@ -569,7 +613,8 @@ ex:DevTeam a airo:AIDeveloper ; rdfs:label "Hirewise data science team" .
 
 ex:ModelVersioning_2026 a aidoc:ModelVersioning ;
     rdfs:label "Registration of model version 2.1 in the model registry" ;
-    aidoc:affects ex:RankingModel .
+    aidoc:affects ex:RankingModel ;
+    aidoc-lex:addressesRequirement lexreq:altai-r4-01 .
 
 ex:RankingService a aidoc:SoftwareComponent ; rdfs:label "Ranking service" ; aidoc:dependsOn ex:RankingModel , ex:FeatureExtractor .
 ex:FeatureExtractor a aidoc:SoftwareComponent ; rdfs:label "CV parser and feature extractor" .
@@ -580,7 +625,8 @@ ex:InferenceCPU a aidoc:ComputationalResource ; rdfs:label "Inference compute" ;
     aidoc:resourceType "CPU" ; aidoc:resourceConfiguration "8 vCPU, 32 GB RAM" .
 
 ex:TalentScreenChangeLog a aidoc:ChangeLog ; rdfs:label "TalentScreen change log" ;
-    aidoc:hasChangeRecord ex:Change_2_1 , ex:Modification_2026_09 , ex:TalentScreenPredeterminedChange .
+    aidoc:hasChangeRecord ex:Change_2_1 , ex:Modification_2026_09 , ex:TalentScreenPredeterminedChange ;
+    aidoc-lex:addressesRequirement lexreq:altai-r7-01 .
 ex:Change_2_1 a aidoc:ChangeRecord ;
     rdfs:label "Release 2.1: reweighted training data" ;
     aidoc:reasonForChange "Selection rate ratio between women and men below 0.8 in release 2.0" ;
@@ -600,11 +646,13 @@ ex:RiskAssessment_Update a aidoc-lex:RiskAssessment ;
     prov:wasInformedBy ex:PMMActivity ;
     aidoc-lex:assesses ex:TalentScreen ;
     aidoc-lex:identifiesRisk ex:Risk_AgeExclusion ;
-    aidoc-lex:documentedIn ex:TalentScreenRiskRegister .
+    aidoc-lex:documentedIn ex:TalentScreenRiskRegister ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art9-2-c , lexreq:altai-r2-05 .
 ex:PerformanceReview a aidoc:PostMarketPerformanceEvaluationActivity ;
     rdfs:label "Quarterly evaluation of the deployed model on the hiring outcomes of the quarter" ;
     aidoc:hasFrequency freq:quarterly ;
-    aidoc:affects ex:RankingModel .
+    aidoc:affects ex:RankingModel ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art17-1-d , lexreq:altai-r2-09 , lexreq:altai-r2-13 .
 ex:Risk_AgeExclusion a airo:Risk ;
     rdfs:label "Lower ranking of older applicants after retraining" ;
     aidoc-lex:riskCategory aidoc-lex:FundamentalRightsRisk , aidoc-lex:FeedbackLoopRisk ;
@@ -613,7 +661,8 @@ ex:TalentScreen aidoc:hasRisk ex:Risk_AgeExclusion .
 
 ex:TalentScreenLogging aidoc:logsActivity ex:PMMActivity , ex:PerformanceReview ;
     aidoc:storesLogsAt ex:LogStore .
-ex:LogStore a prov:Entity ; rdfs:label "Log store in the EU data centre of Hirewise, accessible to the deployer through an export" .
+ex:LogStore a prov:Entity ; rdfs:label "Log store in the EU data centre of Hirewise, accessible to the deployer through an export" ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art16-e .
 
 ex:Log_0003 a aidoc-lex:LogEntry ;
     aidoc-lex:partOfLog ex:TalentScreenLog ;
@@ -626,13 +675,15 @@ ex:Log_0004 a aidoc-lex:LogEntry ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
     aidoc-lex:loggedEventType aidoc-lex:PostMarketMonitoringEvent ;
     prov:generatedAtTime "2026-07-01T06:00:00"^^xsd:dateTime ;
-    rdfs:comment "Monthly selection rate report per group." .
+    rdfs:comment "Monthly selection rate report per group." ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art12-2-b .
 ex:Log_0005 a aidoc-lex:LogEntry ;
     aidoc-lex:partOfLog ex:TalentScreenLog ;
     aidoc-lex:concernsSystem ex:TalentScreen ;
     aidoc-lex:loggedEventType aidoc-lex:OperationalMonitoringEvent ;
     prov:generatedAtTime "2026-06-03T12:40:00"^^xsd:dateTime ;
-    rdfs:comment "Override of a ranking by a recruiter." .
+    rdfs:comment "Override of a ranking by a recruiter." ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art12-2-c .
 
 ex:ExternalAuditor a aidoc:Auditor ; rdfs:label "Independent AI auditor" .
 ex:Audit_2026 prov:wasAssociatedWith ex:ExternalAuditor .
@@ -640,15 +691,19 @@ ex:Audit_2026 prov:wasAssociatedWith ex:ExternalAuditor .
 ex:DeveloperTraining_2026 a aidoc-lex:CompetenceTraining ;
     rdfs:label "Training of the data science team on bias in hiring data, risk management and the AI Act" ;
     prov:wasAssociatedWith ex:DevTeam ;
-    aidoc-lex:concernsSystem ex:TalentScreen .
+    aidoc-lex:concernsSystem ex:TalentScreen ;
+    aidoc-lex:addressesRequirement lexreq:altai-r5-03 , lexreq:altai-r7-04 .
 
 ex:SocietyImpact_2026 a aidoc-lex:ImpactAssessment ;
     rdfs:label "Assessment of the effects of automated pre-selection on access to employment in the region" ;
     aidoc-lex:impactArea aidoc-lex:Society ;
     aidoc-lex:assesses ex:TalentScreen ;
-    aidoc-lex:identifiesRisk ex:Risk_AgeExclusion .
+    aidoc-lex:identifiesRisk ex:Risk_AgeExclusion ;
+    aidoc-lex:addressesRequirement lexreq:altai-r6-05 , lexreq:oecd-p1 .
 
 ex:Measure_RetrainingGate a aidoc-lex:BiasMitigationMeasure ;
     rdfs:label "Release gate that blocks a retrained model when the selection rate ratio of any group drops below 0.8" ;
     aidoc-lex:controlFunction aidoc-lex:Prevention ;
-    aidoc-lex:addressesRisk ex:Risk_AgeExclusion .
+    aidoc-lex:addressesRisk ex:Risk_AgeExclusion ;
+    aidoc-lex:addressesRequirement lexreq:aiact-art9-2-d , lexreq:aiact-art9-5-a , lexreq:aiact-art10-2-g ,
+        lexreq:aiact-art15-4 , lexreq:altai-r2-13 , lexreq:altai-r5-01 .

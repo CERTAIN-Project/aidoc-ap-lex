@@ -23,8 +23,8 @@
 
 <https://w3id.org/aidoc-ap/lex#> rdf:type owl:Ontology ;
     owl:imports <https://w3id.org/aidoc-ap/1.2> ;
-    owl:versionIRI <https://w3id.org/aidoc-ap/lex/1.0> ;
-    owl:versionInfo "1.0" ;
+    owl:versionIRI <https://w3id.org/aidoc-ap/lex/1.1> ;
+    owl:versionInfo "1.1" ;
     dcterms:title "AIDOC-AP LEX Extension"@en ;
     rdfs:label "AIDOC-AP LEX Extension"@en ;
     dcterms:description "Extension module of the AIDOC-AP application profile for legal and ethical requirements. It adds the terms needed to document how an AI system meets the obligations of providers and deployers in Articles 9 to 17, 72 and 73 of the EU AI Act and the ethical requirements of ALTAI, the OECD AI Principles and the gender requirements of CERTAIN D3.2: management systems, assessments, measures, compliance documents, incidents and the organisations and persons involved. The requirements, their competency questions and the expected evidence are published with the module. The module imports the core and does not change any core definition."@en ;
@@ -43,7 +43,7 @@
                       foaf:name "Tobias Dam" ;
                       foaf:organization "University of Applied Sciences St. Pölten" ] ;
     dcterms:created "2026-10-28"^^xsd:date ;
-    dcterms:modified "2026-11-03"^^xsd:date ;
+    dcterms:modified "2026-12-10"^^xsd:date ;
     dcterms:issued "2026-11-03"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:publisher [ foaf:name "CERTAIN Project" ;
